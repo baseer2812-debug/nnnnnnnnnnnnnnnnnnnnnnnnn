@@ -1,0 +1,432 @@
+<!DOCTYPE html>   
+<html lang="en-IN"> 
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moya Lite | Premium Drinking Water</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#00e5ff;
+    --secondary:#0099cc;
+    --dark:#0a0f18;
+    --light:#ffffff;
+}
+
+/* RESET */
+*{
+    margin:0; padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    background:var(--light);
+    color:#000;
+    transition:0.4s;
+    overflow-x:hidden;
+}
+
+/* DARK MODE */
+body.dark{
+    background:var(--dark);
+    color:white;
+}
+
+/* HEADER */
+header{
+    width:100%;
+    padding:20px 50px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    position:fixed;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:var(--primary);
+    letter-spacing:2px;
+}
+
+nav a{
+    margin-left:30px;
+    color:inherit;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+nav a:hover{ color:var(--primary); }
+
+/* MODE BUTTON */
+.mode-btn{
+    padding:8px 15px;
+    border-radius:8px;
+    background:var(--primary);
+    border:none;
+    cursor:pointer;
+    color:#000;
+    font-weight:600;
+}
+
+/* HERO */
+.hero{
+    width:100%;
+    min-height:100vh;
+    padding-top:130px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 60px;
+    position:relative;
+    overflow:hidden;
+}
+
+/* VIDEO BACKGROUND */
+.bg-video{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+    filter:brightness(65%);
+}
+
+/* HERO CONTENT */
+.hero-text{ max-width:600px; }
+
+.hero-text h1{
+    font-size:55px;
+    line-height:1.2;
+    font-weight:800;
+}
+
+.hero-text span{ color:var(--primary); }
+
+.hero-text p{
+    margin:20px 0;
+    font-size:18px;
+    opacity:0.9;
+}
+
+.hero-btn{
+    padding:15px 35px;
+    background:var(--primary);
+    color:black;
+    border-radius:50px;
+    font-size:18px;
+    font-weight:600;
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero-btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px var(--primary);
+}
+
+/* BUBBLES */
+.bubbles{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.bubbles span{
+    position:absolute;
+    bottom:-50px;
+    width:20px;
+    height:20px;
+    background:rgba(0,229,255,0.7);
+    border-radius:50%;
+    animation:rise 10s infinite ease-in-out;
+    filter:blur(1px);
+}
+
+@keyframes rise{
+    0%{ transform:translateY(0) scale(1); opacity:1; }
+    100%{ transform:translateY(-120vh) scale(1.5); opacity:0; }
+}
+
+/* SECTION BASE */
+section{
+    padding:100px 10%;
+}
+section h2{
+    font-size:45px;
+    margin-bottom:30px;
+    text-align:center;
+    color:var(--primary);
+}
+
+/* ABOUT */
+.about-section{
+    padding:120px 10%;
+    text-align:center;
+}
+
+.about-box{
+    max-width:900px;
+    margin:auto;
+    padding:40px 35px;
+    background:rgba(255,255,255,0.25);
+    border-radius:18px;
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.4);
+    font-size:20px;
+    line-height:1.8;
+}
+
+/* WHY */
+.why-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:35px;
+}
+.why-item{
+    background:rgba(255,255,255,0.2);
+    padding:35px 25px;
+    border-radius:18px;
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.3);
+    text-align:center;
+    font-size:20px;
+    font-weight:600;
+}
+
+/* INSTAGRAM */
+.insta-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.insta-grid iframe{
+    width:100%;
+    height:450px;
+    border-radius:12px;
+    border:none;
+}
+
+/* FACTORY */
+.factory iframe{
+    width:100%;
+    height:600px;
+    border:none;
+    border-radius:12px;
+}
+
+/* ORDER FORM */
+form{
+    max-width:500px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+form input, form textarea, form select{
+    padding:15px;
+    border:none;
+    border-radius:8px;
+}
+form button{
+    padding:15px;
+    background:var(--primary);
+    border:none;
+    border-radius:8px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.total-box{
+    padding:18px;
+    background:rgba(0,229,255,0.15);
+    border-radius:12px;
+    border:1px solid rgba(0,229,255,0.35);
+    text-align:center;
+    font-size:22px;
+    font-weight:700;
+}
+
+/* FAQ */
+.faq-item{
+    background:#ffffff10;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:10px;
+    cursor:pointer;
+}
+.faq-item p{
+    display:none;
+    margin-top:10px;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:40px;
+    background:#000;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Moya Lite</div>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#why">Why Us</a>
+        <a href="#insta">Gallery</a>
+        <a href="#factory">Factory</a>
+        <a href="#order">Order</a>
+    </nav>
+
+    <button class="mode-btn" onclick="toggleMode()">Mode</button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+    <!-- 🔥 WORKING WATERFALL VIDEO -->
+    <video class="bg-video" autoplay muted loop playsinline>
+        <source src="https://moya-lite-videos.vercel.app/waterfall.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-text">
+        <h1>Pure. Fresh. <span>Hydration.</span><br>Experience Premium Water.</h1>
+        <p>Taste the purity of ultra-filtered premium drinking water designed for perfect refreshment.</p>
+        <button class="hero-btn">Order Now</button>
+    </div>
+
+    <div class="bubbles">
+        <span style="left:10%; animation-duration:6s;"></span>
+        <span style="left:25%; animation-duration:8s;"></span>
+        <span style="left:40%; animation-duration:7s;"></span>
+        <span style="left:55%; animation-duration:9s;"></span>
+        <span style="left:70%; animation-duration:6s;"></span>
+        <span style="left:85%; animation-duration:8s;"></span>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+    <h2>About Moya Lite</h2>
+    <div class="about-box">
+        Moya Lite delivers ultra-purified, mineral-balanced drinking water crafted through an advanced 7-stage purification system.
+    </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+    <h2>Why Choose Moya Lite?</h2>
+
+    <div class="why-grid">
+        <div class="why-item">💧 Ultra-Pure 7-Stage Filtration</div>
+        <div class="why-item">🚚 Freshly Packed & Delivered Daily</div>
+        <div class="why-item">🏆 Premium Quality at an Honest Price</div>
+        <div class="why-item">👪 Trusted by Families & Businesses</div>
+    </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="insta">
+    <h2>See Moya Lite In Action</h2>
+    <div class="insta-grid">
+        <iframe src="https://www.instagram.com/p/DSE3duzDape/embed"></iframe>
+        <iframe src="https://www.instagram.com/p/DRfK04ikgjI/embed"></iframe>
+        <iframe src="https://www.instagram.com/p/DRRSf6tjc63/embed"></iframe>
+    </div>
+</section>
+
+<!-- FACTORY -->
+<section id="factory">
+    <h2>Factory Tour</h2>
+    <div class="factory">
+        <iframe src="https://www.instagram.com/reel/DLSbNucyh-Z/embed"></iframe>
+    </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order">
+    <h2>Order Now</h2>
+
+    <form id="orderForm" action="https://formspree.io/f/xykgjoyb" method="POST">
+
+        <input type="text" name="name" placeholder="Your Name" required>
+
+        <input type="number" name="phone" placeholder="Phone Number" required>
+
+        <input type="number" name="qty" id="qty" placeholder="Quantity">
+
+        <select name="bottle" id="bottle">
+            <option value="7">300ml – ₹7</option>
+            <option value="10">500ml – ₹10</option>
+            <option value="20">1 Litre – ₹20</option>
+        </select>
+
+        <div class="total-box" id="totalBox">Total: ₹0</div>
+
+        <textarea name="address" placeholder="Delivery Address"></textarea>
+
+        <button type="submit">Place Order</button>
+    </form>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+    <h2>FAQ</h2>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+        <h4>Is Moya Lite purified?</h4>
+        <p>Yes! It goes through a 7-stage purification system.</p>
+    </div>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+        <h4>Do you provide bulk orders?</h4>
+        <p>Yes, we deliver bulk orders for offices and events.</p>
+    </div>
+</section>
+
+<footer>
+    © 2025 Moya Lite — Premium Drinking Water
+</footer>
+
+<script>
+function toggleMode(){
+    document.body.classList.toggle("dark");
+}
+
+function toggleFAQ(item){
+    let p = item.querySelector("p");
+    p.style.display = p.style.display === "block" ? "none" : "block";
+}
+
+function updateTotal(){
+    let qty = parseInt(document.getElementById("qty").value) || 0;
+    let bottle = parseInt(document.getElementById("bottle").value) || 0;
+    let total = qty * bottle;
+    document.getElementById("totalBox").innerHTML = "Total: ₹" + total;
+}
+
+document.getElementById("qty").addEventListener("input", updateTotal);
+document.getElementById("bottle").addEventListener("change", updateTotal);
+</script>
+
+</body>
+</html>
